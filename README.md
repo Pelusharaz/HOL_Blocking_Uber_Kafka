@@ -2,7 +2,7 @@
 
 A Software Requirements Specification (SRS) template, written in Markdown and organised the way the
 [Architecture Decision Record (ADR) project](https://github.com/architecture-decision-record/architecture-decision-record)
-recommends, together with a filled-in example for our earlier case study:
+recommends, together with a filled-in example for my earlier case study:
 **head-of-line (HOL) blocking in Uber's Kafka-based event-driven architecture**.
 
 > **Evidence labels used everywhere in this repository**

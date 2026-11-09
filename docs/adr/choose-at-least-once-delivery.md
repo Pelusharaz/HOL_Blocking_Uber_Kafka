@@ -18,7 +18,7 @@
   processing gives at-most-once (a crash can lose messages). Kafka's exactly-once features (idempotent
   producer, transactions) cover reading from and writing to Kafka, not side effects in external systems
   such as databases or third-party APIs. See the Kafka documentation on delivery semantics.
-- **Our design (ADR-0001).** The proxy processes messages out of order and commits only the highest
+- **My design (ADR-0001).** The proxy processes messages out of order and commits only the highest
   contiguous acknowledged offset (FR-05). Messages acknowledged after a gap are therefore not yet committed,
   and will be redelivered if the proxy crashes or a partition is reassigned (FR-14).
 - **Other sources of redelivery.** Service timeouts, nacks and retries (FR-06) deliver the same message

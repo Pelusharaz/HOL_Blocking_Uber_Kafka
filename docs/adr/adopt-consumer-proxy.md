@@ -18,7 +18,7 @@
 - **[Fact]** Uber's engineering blog says it hit partition scalability, head-of-line blocking and
   multi-language support problems, and that its push-based consumer proxy became the primary way to read
   Kafka in pub-sub use cases, with over 1,000 consumer services onboarded.
-- **Problem (our analysis).** One slow or repeatedly failing message blocks every message behind it in the
+- **Problem (My analysis).** One slow or repeatedly failing message blocks every message behind it in the
   same partition (head-of-line blocking). Parallelism is capped by the partition count, and every service
   embeds its own Kafka client and retry logic.
 - **Root cause.** The partition is both the unit of ordering and the unit of parallelism, offsets commit
@@ -34,7 +34,7 @@ We will introduce a **consumer proxy layer** between Kafka and consumer services
 2. require a per-message acknowledgment and track offsets independently of processing order,
    committing only the highest offset below which every message is acknowledged or dead-lettered;
 3. detect head-of-line blocking and move blocked messages to a retry or dead-letter topic;
-4. offer an **optional per-key ordering mode** **[Proposal, our extension; not claimed for Uber]**.
+4. offer an **optional per-key ordering mode** **[Proposal, my extension; not claimed for Uber]**.
 
 ## Consequences
 
