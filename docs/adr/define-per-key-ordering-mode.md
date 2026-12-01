@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Proposed (academic case study) |
 | **Date** | 2026-10-27 |
-| **Deciders** | [Pelu Jereremiah] (student architect) |
+| **Deciders** | [Pelu Jeremiah] (student architect) |
 | **Depends on** | [ADR-0001](adopt-consumer-proxy.md), [ADR-0002](choose-at-least-once-delivery.md) |
 | **Related SRS** | [define-consumer-proxy-requirements.md](../srs/define-consumer-proxy-requirements.md): FR-04, FR-10, NFR-C1 |
 

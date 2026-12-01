@@ -5,7 +5,7 @@
 | **Status** | Proposed (academic case study) |
 | **Version** | 0.2 |
 | **Date** | 2026-10-25 |
-| **Authors** | [pelu Jeremiah] |
+| **Authors** | [Pelu Jeremiah] |
 | **Reviewers / approvers** | [Dr. Attila Adamkó Tamás] |
 | **Related ADRs** | [ADR-0001](../adr/adopt-consumer-proxy.md), [ADR-0002](../adr/choose-at-least-once-delivery.md), [ADR-0003](../adr/define-per-key-ordering-mode.md), [ADR-0004](../adr/choose-retry-and-dead-letter-policy.md) |
 
