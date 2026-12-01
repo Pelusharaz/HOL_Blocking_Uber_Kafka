@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package consumerproxy.v1;
+
+// Control plane (SRS IF-03 / FR-12): register or change a consumer group WITHOUT redeploying services.
+// Every call must carry the metadata header `authorization: Bearer <ADMIN_TOKEN>` when a token is configured.
+service ProxyAdmin {
+  rpc UpsertConsumerGroup(UpsertConsumerGroupRequest) returns (ConsumerGroupStatus);
+  rpc RemoveConsumerGroup(RemoveConsumerGroupRequest) returns (RemoveConsumerGroupResponse);
+  rpc ListConsumerGroups(ListConsumerGroupsRequest) returns (ListConsumerGroupsResponse);
+}
+
+enum Ordering {
+  ORDERING_UNSPECIFIED = 0; // treated as NONE
+  NONE = 1;
+  PER_KEY = 2;
+}
+
+// A value of 0 means "use the default" for every numeric field.
+message ConsumerGroupConfig {
+  string group_id = 1;
+  repeated string topics = 2;
+  string endpoint = 3; // gRPC target of the consumer service, e.g. "dns:///orders:50051"
+  Ordering ordering = 4;
+  uint32 max_in_flight_per_partition = 5;
+  uint32 max_in_flight_total = 6;
+  uint32 processing_timeout_ms = 7;
+  uint32 max_attempts = 8;
+  repeated uint32 retry_tier_delays_ms = 9;
+  uint32 hol_max_age_ms = 10;
+  bool from_beginning = 11;
+}
+
+message UpsertConsumerGroupRequest { ConsumerGroupConfig config = 1; }
+
+message PartitionStatus {
+  string topic = 1;
+  int32 partition = 2;
+  uint32 buffered = 3;
+  uint32 in_flight = 4;
+  bool paused = 5;
+  int64 last_committed = 6; // -1 if none yet
+}
+
+message ConsumerGroupStatus {
+  ConsumerGroupConfig config = 1;
+  string state = 2; // STARTING | RUNNING | STOPPED
+  repeated PartitionStatus partitions = 3;
+}
+
+message RemoveConsumerGroupRequest { string group_id = 1; }
+message RemoveConsumerGroupResponse { bool removed = 1; }
+message ListConsumerGroupsRequest {}
+message ListConsumerGroupsResponse { repeated ConsumerGroupStatus groups = 1; }

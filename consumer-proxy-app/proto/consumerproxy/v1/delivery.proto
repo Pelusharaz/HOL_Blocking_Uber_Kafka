@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package consumerproxy.v1;
+
+// Implemented by every CONSUMER SERVICE (SRS IF-02). The proxy is the gRPC client:
+// it reads Kafka and PUSHES each message here, so services need no Kafka client library
+// and can be written in any language (SRS NFR-M1).
+service MessageDelivery {
+  rpc Deliver(DeliverRequest) returns (DeliverResponse);
+}
+
+message DeliverRequest {
+  // Stable across retries, redeliveries and replays. Use it to de-duplicate (ADR-0002).
+  string message_id = 1;
+  // ORIGINAL coordinates, even when the message is being redelivered from a retry topic.
+  string topic = 2;
+  int32 partition = 3;
+  int64 offset = 4;
+  bytes key = 5;
+  bytes value = 6;
+  map<string, string> headers = 7;
+  int64 timestamp_ms = 8;
+  // 1-based delivery attempt.
+  uint32 attempt = 9;
+  // True when an earlier message with the same key was dead-lettered (PER_KEY mode, ADR-0003).
+  bool ordering_gap = 10;
+  // True when a human replayed this message from the dead-letter topic.
+  bool replay = 11;
+  string consumer_group = 12;
+}
+
+enum AckStatus {
+  ACK_STATUS_UNSPECIFIED = 0;
+  // Processed (or safely ignored as a duplicate). The proxy may commit past it.
+  ACK = 1;
+  // Failed temporarily; the proxy retries with back-off, then dead-letters (ADR-0004).
+  NACK_RETRYABLE = 2;
+  // Can never succeed (e.g. malformed payload); dead-lettered immediately.
+  NACK_PERMANENT = 3;
+}
+
+message DeliverResponse {
+  AckStatus status = 1;
+  string detail = 2;
+}

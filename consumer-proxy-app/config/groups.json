@@ -1,0 +1,14 @@
+[
+  {
+    "groupId": "orders-service",
+    "topics": ["orders"],
+    "endpoint": "demo-service:50051",
+    "ordering": "NONE",
+    "maxInFlightPerPartition": 16,
+    "processingTimeoutMs": 5000,
+    "maxAttempts": 4,
+    "retryTierDelaysMs": [2000, 5000, 15000],
+    "holMaxAgeMs": 8000,
+    "fromBeginning": true
+  }
+]

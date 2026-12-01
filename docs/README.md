@@ -14,8 +14,10 @@ recommends, together with a filled-in example for my earlier case study:
 
 ```
 .
-├── README.md
+├── consumer-proxy-app                       # working prototype (see its README.md)
 └── docs
+    ├── README.md
+    ├── notes_presentations                  # slides
     ├── adr
     │   ├── template.md                      # ADR template (Michael Nygard style)
     │   ├── adopt-consumer-proxy.md          # ADR-0001: the decision behind the SRS
